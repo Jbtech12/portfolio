@@ -22,7 +22,10 @@ for (const url of routes) {
     throw new Error(`Prerender found no <title> for ${url}`);
   }
   const head = headMatch[0].replace(/<(title|meta|link) /g, '<$1 data-prerender ').replace(/<title>/, '<title data-prerender>');
-  const body = rendered.slice(headMatch[0].length);
+  // Lazy, browser-only parts (the 3D visuals) can't render here; React
+  // leaves a <template> note with a build-path stack trace in their place.
+  // The browser renders the page fresh, so drop the note.
+  const body = rendered.slice(headMatch[0].length).replace(/<template data-msg="[^"]*"[^>]*><\/template>/g, '');
   const page = template
     .replace('</head>', `    ${head}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
