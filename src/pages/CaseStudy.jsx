@@ -24,8 +24,8 @@ const projectData = {
       'Ensured a responsive, user-friendly experience across devices',
       'Established a maintainable foundation for future feature expansion',
     ],
-    bgImage: '/picture 1.png',
-    gallery: ['/picture 1.png', '/picture 2.png', '/picture 3.png'],
+    bgImage: '/alliance-travel-1.webp',
+    gallery: ['/alliance-travel-1.webp', '/alliance-travel-2.webp', '/alliance-travel-3.webp'],
     video: '',
   },
   2: {
@@ -64,8 +64,8 @@ const projectData = {
       'Improved transparency and accessibility in the rental market',
       'Established a scalable foundation for expanding services across Nigeria',
     ],
-    bgImage: '/ulospace 1.png',
-    gallery: ['/ulospace 1.png', '/ulospace 2.png'],
+    bgImage: '/ulospaces-1.webp',
+    gallery: ['/ulospaces-1.webp', '/ulospaces-2.webp'],
     video: '',
   },
   4: {
@@ -104,8 +104,8 @@ const projectData = {
       'Enabled recruiters to manage applicants efficiently with integrated dashboards',
       'Delivered a scalable, responsive solution built entirely with no-code technology',
     ],
-    bgImage: '/landing job.png',
-    gallery: ['/job page.png', '/landing job.png'],
+    bgImage: '/ai-hiring-2.webp',
+    gallery: ['/ai-hiring-1.webp', '/ai-hiring-2.webp'],
     video: '',
   },
   6: {
@@ -163,8 +163,8 @@ const projectData = {
       'AI explanations cached per rule with a daily cap, keeping OpenAI costs flat as usage grows',
       'Shipped with 84 automated tests and deployed on Vercel and Convex',
     ],
-    bgImage: '/automation_guardian_1.png',
-    gallery: ['/automation_guardian_2.png', '/automation_guardian_3.png', '/automation_guardian_4.png'],
+    bgImage: '/automation_guardian_1.webp',
+    gallery: ['/automation_guardian_2.webp', '/automation_guardian_3.webp', '/automation_guardian_4.webp'],
     video: '/automation_guardian.mp4',
     videoPoster: '/automation_guardian_poster.webp',
   },
@@ -434,9 +434,19 @@ const CaseStudy = () => {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url" content={canonicalUrl} />
-        {project.bgImage && (
-          <meta property="og:image" content={`${BASE_URL}${encodeURI(project.bgImage)}`} />
-        )}
+        <meta property="og:image" content={`${BASE_URL}${encodeURI(project.bgImage || '/jubril.jpeg')}`} />
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          headline: pageTitle,
+          description: project.overview,
+          url: canonicalUrl,
+          image: `${BASE_URL}${encodeURI(project.bgImage || '/jubril.jpeg')}`,
+          keywords: project.techStack,
+          author: { '@id': `${BASE_URL}/#person` },
+          isPartOf: { '@id': `${BASE_URL}/#website` },
+        })}</script>
       </Helmet>
 
       {/* Reading progress */}

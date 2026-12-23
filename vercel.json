@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/case-study/:id", "destination": "/case-study/:id/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

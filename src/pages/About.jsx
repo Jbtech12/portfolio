@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import CTA from '../components/CTA';
+import { PROJECT_ORDER } from '../data/projectOrder';
 import jubrilImg from '../assets/jubril.jpeg';
 import '../index.css';
 import './About.css';
@@ -10,7 +11,7 @@ const BASE_URL = 'https://www.jubriltoheeb70.com';
 
 const facts = [
   { value: '3+ years', label: 'building with Bubble.io' },
-  { value: '13', label: 'case studies in this portfolio' },
+  { value: String(PROJECT_ORDER.length), label: 'case studies in this portfolio' },
   { value: 'CS', label: 'background in Computer Science' },
 ];
 
@@ -57,6 +58,8 @@ function About() {
         <meta property="og:url" content={`${BASE_URL}/about`} />
         <meta property="og:title" content="About Jubril Toheeb" />
         <meta property="og:description" content="Web apps, AI solutions and business automations for startups and businesses. Book a free 30-minute discovery call." />
+        <meta property="og:type" content="profile" />
+        <meta property="og:image" content={`${BASE_URL}/jubril.jpeg`} />
       </Helmet>
 
       <a href="#main-content" className="skip-nav-link">Skip to main content</a>
