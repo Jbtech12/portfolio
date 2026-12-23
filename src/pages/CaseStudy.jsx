@@ -274,6 +274,27 @@ const projectData = {
     gallery: ['/arco_1.webp', '/arco_2.webp', '/arco_3.webp', '/arco_4.webp', '/arco_5.webp'],
     video: '',
   },
+  14: {
+    title: 'BrightSmile AI Front Desk',
+    type: 'AI Lead Response & Booking Agent',
+    role: 'Full-stack Developer & AI Engineer',
+    timeline: 'Completed, portfolio sample',
+    techStack: 'Next.js, TypeScript, Convex, OpenAI Responses API, Resend, Clerk, Tailwind CSS, shadcn/ui, Vitest, Playwright',
+    overview: 'An AI front desk for BrightSmile Dental, a fictional clinic in Lekki, Lagos. Ada, the agent, answers every new lead within seconds, qualifies them and books a real appointment, and every conversation lands in a built-in CRM for the clinic team.',
+    challenge: 'Clinics and service businesses lose leads in the gap between an enquiry and a reply. Forms sit unanswered overnight, front desks are busy, and by the time someone calls back the patient has booked elsewhere. The agent had to reply instantly at any hour, ask only what it needs, book a time that really exists without double booking, stay safe on medical questions, and give staff a clear record of every lead.',
+    solution: 'I built the clinic site, the agent and the staff dashboard in Next.js with Convex as the backend. Each visitor message schedules an agent action that calls the OpenAI Responses API with four function tools: record lead details, find open slots, book the appointment and send the reply. Ada asks what treatment the visitor needs, how soon and what time of day suits them, then offers open times with the right dentist inside that window. Bookings run in a single transaction, so two patients can never take the same slot, and the model can only book slots the calendar actually returned. Confirmation, reminder and no-show follow-up emails are rendered when queued and sent on schedule through Resend, with retries and idempotency keys. The dashboard shows leads by status, each full transcript, a bookings diary and the front desk\'s actions, plus the median time to first reply. Leads can optionally sync to GoHighLevel as tagged contacts. Every integration switches on with its key, and without keys the whole app runs in a clearly labelled demo mode.',
+    results: [
+      'Replies in seconds and records the time to first reply for every lead',
+      'Books real open slots through OpenAI tool calling, with no double booking',
+      'Built-in CRM: lead statuses, full transcripts, bookings diary and staff outcomes',
+      'Confirmation, reminder and no-show follow-up emails, with exact previews',
+      'Optional GoHighLevel sync, a daily AI cost cap and private visitor sessions',
+      'Runs end to end without API keys, covered by 59 automated tests plus Playwright checks',
+    ],
+    bgImage: '/brightsmile_1.webp',
+    gallery: ['/brightsmile_1.webp', '/brightsmile_2.webp', '/brightsmile_3.webp', '/brightsmile_4.webp', '/brightsmile_5.webp'],
+    video: '',
+  },
 };
 
 /* ── Small helpers ── */
