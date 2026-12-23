@@ -9,9 +9,21 @@ import Process from '../components/Process';
 import TechStack from '../components/TechStack';
 import FAQ from '../components/FAQ';
 import CTA from '../components/CTA';
+import { faqsData } from '../data/faqs';
 import '../index.css';
 
 const BASE_URL = 'https://www.jubriltoheeb70.com';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${BASE_URL}/#faq`,
+  mainEntity: faqsData.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
 
 function Home() {
   const location = useLocation();
@@ -30,11 +42,15 @@ function Home() {
     <>
       <Helmet>
         <title>Jubril Toheeb | No-Code Developer, AI Solutions & Automation Specialist</title>
-        <meta name="description" content="Jubril Toheeb builds web applications, SaaS platforms, AI-powered solutions and business automations with Bubble.io, Xano, Supabase, OpenAI, n8n, Make and GoHighLevel." />
+        <meta name="description" content="Jubril Toheeb is a no-code developer, AI solutions developer and automation specialist. He builds web apps, SaaS MVPs, AI tools, CRMs and automations with Bubble.io, Xano, Supabase, OpenAI, n8n, Make and GoHighLevel." />
         <link rel="canonical" href={`${BASE_URL}/`} />
+        <meta property="og:type" content="website" />
         <meta property="og:url" content={`${BASE_URL}/`} />
         <meta property="og:title" content="Jubril Toheeb | No-Code Developer, AI Solutions & Automation Specialist" />
         <meta property="og:description" content="Custom web apps, SaaS, AI-powered applications, GoHighLevel CRMs and business automation for startups and businesses. Book a free 30-minute discovery call." />
+        <meta property="og:image" content={`${BASE_URL}/jubril.jpeg`} />
+        <meta property="og:image:alt" content="Jubril Toheeb Temidayo, no-code developer and automation specialist" />
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <a href="#main-content" className="skip-nav-link">Skip to main content</a>
