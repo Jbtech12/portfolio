@@ -32,6 +32,16 @@ const projectData = [
     featured: true,
   },
   {
+    id: 14,
+    title: 'BrightSmile AI Front Desk',
+    type: 'AI Lead Response & Booking Agent',
+    blurb: <>An AI agent for a sample Lagos dental clinic that replies to new leads in seconds, qualifies them and <strong>books a real open slot by tool calling</strong>, with a built-in CRM, patient emails and optional GoHighLevel sync.</>,
+    tags: ['Next.js', 'OpenAI', 'Convex', 'Resend'],
+    media: { kind: 'combo', src: '/work/brightsmile.webp', phone: '/work/brightsmile-phone.webp' },
+    tint: '#0f6b6b',
+    featured: true,
+  },
+  {
     id: 10,
     title: 'Insurance CRM Rebuild',
     type: 'GoHighLevel CRM & Partner Payouts',
